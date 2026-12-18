@@ -1,6 +1,6 @@
 import lockup from "@/assets/zaiika-lockup.svg"
 
-// The Zaiika lockup: a hand-brushed ज़ in jamun with a turmeric nukta, beside the brush "Zaiika" wordmark in ink.
+// The Zaiika lockup: a block-print stamp with a turmeric Z, beside the ink-textured "Zaiika" wordmark in jamun.
 export function Logo() {
-  return <img src={lockup} alt="Zaiika" width={1136} height={400} className="h-10 w-auto sm:h-11" />
+  return <img src={lockup} alt="Zaiika" width={884} height={248} className="h-10 w-auto sm:h-11" />
 }
