@@ -67,11 +67,11 @@ export function Header() {
 
   const linkClass = (id: string) =>
     `rounded-full px-3.5 py-1.5 text-sm transition-colors ${
-      active === id ? "bg-white/10 text-foreground" : "text-white/65 hover:text-foreground"
+      active === id ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground"
     }`
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-background/70 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-18 sm:px-6">
         <a href="#top" aria-label="Zaiika home" onClick={() => setOpen(false)}>
           <Logo />
@@ -91,14 +91,14 @@ export function Header() {
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((value) => !value)}
-          className="flex size-10 items-center justify-center rounded-full border border-white/15 text-foreground md:hidden"
+          className="flex size-10 items-center justify-center rounded-full border border-border text-foreground md:hidden"
         >
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Sections" className="border-t border-white/10 px-4 pt-2 pb-4 md:hidden">
+        <nav id="mobile-nav" aria-label="Sections" className="border-t border-border px-4 pt-2 pb-4 md:hidden">
           {SECTIONS.map(({ id, label }) => (
             <a
               key={id}
@@ -106,7 +106,7 @@ export function Header() {
               onClick={() => setOpen(false)}
               aria-current={active === id ? "true" : undefined}
               className={`block rounded-lg px-3 py-3 text-base ${
-                active === id ? "bg-white/10 text-foreground" : "text-white/70"
+                active === id ? "bg-secondary text-foreground" : "text-muted-foreground"
               }`}
             >
               {label}

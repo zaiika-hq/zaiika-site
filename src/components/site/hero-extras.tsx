@@ -40,7 +40,7 @@ export function FloatingChips() {
         <span
           key={label}
           style={{ animationDelay: delay }}
-          className={`chip-float absolute inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-sm text-white/75 backdrop-blur ${className}`}
+          className={`chip-float absolute inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-2 text-sm text-foreground shadow-sm backdrop-blur ${className}`}
         >
           <Icon className="size-4 text-primary" />
           {label}
@@ -57,14 +57,14 @@ export function CityStrip() {
   const row = CITIES.map((city) => (
     <span key={city} className="flex items-center gap-6">
       {city}
-      <span className="size-1 rounded-full bg-primary/70" />
+      <span className="size-1 rounded-full bg-turmeric-deep" />
     </span>
   ))
   return (
     <div className="mt-10 w-full max-w-2xl">
-      <p className="mb-3 text-xs tracking-[0.2em] text-white/45 uppercase">Built for restaurants across India</p>
+      <p className="mb-3 text-xs tracking-[0.2em] text-muted-foreground uppercase">Built for restaurants across India</p>
       <div className="marquee-mask overflow-hidden">
-        <div className="marquee flex w-max gap-6 text-sm text-white/60">
+        <div className="marquee flex w-max gap-6 text-sm text-muted-foreground">
           {row}
           <span aria-hidden className="flex gap-6">{row}</span>
         </div>
@@ -77,7 +77,7 @@ export function ScrollCue() {
   return (
     <a
       href="#product"
-      className="absolute bottom-[max(14vh,7rem)] left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 text-xs text-white/50 hover:text-foreground [@media(max-height:640px)]:hidden"
+      className="absolute bottom-[max(14vh,7rem)] left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 text-xs text-muted-foreground hover:text-foreground [@media(max-height:640px)]:hidden"
     >
       Scroll
       <ChevronDown aria-hidden className="size-5 animate-bounce motion-reduce:animate-none" />

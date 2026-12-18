@@ -7,6 +7,7 @@ The public "coming soon" page for Zaiika, built with Vite, React, Tailwind and s
 | Install | `npm ci` (Node 24, see `.nvmrc`) |
 | Run locally | `npm run dev` |
 | Build | `npm run build` |
+| Check colour contrast (WCAG AA) | `npm run check:contrast` |
 
 Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`). `public/CNAME` serves it on `zaiika.com`.
 
