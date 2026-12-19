@@ -37,7 +37,7 @@ export function Waitlist({ id }: { id: string }) {
   return (
     <form
       onSubmit={submit}
-      className="flex w-full max-w-md flex-col gap-2 rounded-xl border border-white/10 bg-black/80 p-2 shadow-2xl min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-1.5 min-[420px]:p-1.5"
+      className="flex w-full max-w-md flex-col gap-2 rounded-xl border border-border bg-card p-2 shadow-lg focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/25 min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-1.5 min-[420px]:p-1.5"
     >
       <label htmlFor={id} className="sr-only">
         Email address
@@ -50,12 +50,12 @@ export function Waitlist({ id }: { id: string }) {
         placeholder="Your email address"
         value={email}
         onChange={(event) => setEmail(event.target.value)}
-        className="h-11 w-full min-w-0 flex-1 border-0 bg-transparent px-3 text-base shadow-none focus-visible:ring-0 dark:bg-transparent"
+        className="h-11 w-full min-w-0 flex-1 border-0 bg-transparent px-3 text-base shadow-none focus-visible:ring-0"
       />
       <Button
         type="submit"
         size="lg"
-        className="h-11 w-full shrink-0 rounded-lg bg-white min-[420px]:w-auto px-5 text-base text-black hover:bg-white/90"
+        className="h-11 w-full shrink-0 rounded-lg bg-primary px-5 text-base text-primary-foreground hover:bg-primary-hover min-[420px]:w-auto"
         disabled={status === "sending"}
       >
         {status === "sending" ? "Joining…" : "Get early access"}
