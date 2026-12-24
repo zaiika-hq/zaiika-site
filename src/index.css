@@ -151,3 +151,41 @@
 @media (prefers-reduced-motion: reduce) {
     .word-in, .chip-float, .marquee { animation: none; }
 }
+
+/* The Signature page follows the visitor's light or dark setting. The dark colours apply only to it (the html element
+   carries the "signature" class), and scripts/check-contrast.mjs checks them too. */
+@media (prefers-color-scheme: dark) {
+    .signature {
+        --background: #16111b;
+        --foreground: #f6efe4;
+        --card: #1f1826;
+        --card-foreground: #f6efe4;
+        --popover: #1f1826;
+        --popover-foreground: #f6efe4;
+        --primary: #cfaef0;
+        --primary-hover: #e0c8f6;
+        --primary-foreground: #1a1220;
+        --secondary: #33291a;
+        --secondary-foreground: #fceabe;
+        --muted: #2a2231;
+        --muted-foreground: #c2b6cc;
+        --accent: #33291a;
+        --accent-foreground: #fceabe;
+        --destructive: #ff8f85;
+        --border: #3b3144;
+        --input: #574a62;
+        --ring: #cfaef0;
+        color-scheme: dark;
+    }
+
+    /* The jamun wordmark is drawn for light pages; lift it so it reads on the dark header. */
+    .signature .signature-logo img {
+        filter: brightness(1.75) saturate(0.85);
+    }
+}
+
+/* A turmeric hairline, the page's one ornament. */
+.signature-rule {
+    height: 1px;
+    background: var(--turmeric-deep);
+}

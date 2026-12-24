@@ -1,10 +1,16 @@
 // Checks every text and background colour pair the site uses against WCAG 2.2 AA.
-// Colours are read from the :root block of src/index.css, so the check follows the theme.
+// Colours are read from the :root block of src/index.css, so the check follows the theme, and the Signature page's dark
+// colours from its .signature block inside the dark media query, laid over the light ones.
 import { readFileSync } from "node:fs"
 
 const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8")
-const root = css.match(/:root\s*\{([^}]*)\}/)?.[1] ?? ""
-const vars = Object.fromEntries([...root.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()]))
+const readVars = (block) =>
+  Object.fromEntries([...block.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()]))
+const lightVars = readVars(css.match(/:root\s*\{([^}]*)\}/)?.[1] ?? "")
+const darkBlock = css.match(/@media \(prefers-color-scheme: dark\)\s*\{\s*\.signature\s*\{([^}]*)\}/)?.[1]
+if (!darkBlock) throw new Error("The Signature page's dark colours were not found in src/index.css")
+const darkVars = { ...lightVars, ...readVars(darkBlock) }
+let vars = lightVars
 
 function resolve(name) {
   let value = vars[name]
@@ -70,6 +76,24 @@ const checks = [
   ["primary button on background", c("primary"), c("background"), 3],
   ["primary button on card", c("primary"), c("card"), 3],
 ]
+
+// The Signature page in dark mode: the surfaces it uses, all opaque.
+vars = darkVars
+const darkSurfaces = { background: c("background"), card: c("card"), muted: c("muted") }
+checks.push(
+  ...Object.entries(darkSurfaces).flatMap(([surface, bg]) => [
+    [`signature dark: foreground on ${surface}`, c("foreground"), bg, 4.5],
+    [`signature dark: muted-foreground on ${surface}`, c("muted-foreground"), bg, 4.5],
+    [`signature dark: primary text on ${surface}`, c("primary"), bg, 4.5],
+    [`signature dark: destructive on ${surface}`, c("destructive"), bg, 4.5],
+  ]),
+  ["signature dark: primary-foreground on primary", c("primary-foreground"), c("primary"), 4.5],
+  ["signature dark: primary-foreground on primary-hover", c("primary-foreground"), c("primary-hover"), 4.5],
+  ["signature dark: secondary-foreground on secondary", c("secondary-foreground"), c("secondary"), 4.5],
+  ["signature dark: focus ring on background", c("ring"), c("background"), 3],
+  ["signature dark: input edge on card", c("input"), c("card"), 1.5],
+  ["signature dark: primary button on background", c("primary"), c("background"), 3],
+)
 
 let failed = 0
 for (const [label, fg, bg, min] of checks) {
