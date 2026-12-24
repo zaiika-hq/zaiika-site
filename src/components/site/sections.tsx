@@ -1,9 +1,8 @@
 import { ChefHat, IndianRupee, Sparkles, Store } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
+import { CONTACT_EMAIL, SIGNATURE_NAME } from "@/brand"
 import { Waitlist } from "@/components/site/waitlist"
-
-const CONTACT_EMAIL = "hello@zaiika.com"
 
 type Pillar = { icon: LucideIcon; title: string; text: string }
 
@@ -85,6 +84,9 @@ export function Footer() {
         <p>
           <span className="font-medium text-foreground">Zaiika</span> · Built with care in India
         </p>
+        <a href="/signature/" className="hover:text-foreground">
+          {SIGNATURE_NAME} · By invitation
+        </a>
         <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-foreground">
           {CONTACT_EMAIL}
         </a>

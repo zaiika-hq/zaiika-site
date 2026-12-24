@@ -1,6 +1,7 @@
 import { Menu, X } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
+import { SIGNATURE_TIER_NAME } from "@/brand"
 import { Logo } from "@/components/site/logo"
 
 const SECTIONS = [
@@ -9,6 +10,7 @@ const SECTIONS = [
   { id: "early-access", label: "Early access" },
   { id: "contact", label: "Contact" },
 ]
+const SIGNATURE_PATH = "/signature/"
 
 // The section being read is the last one whose top has passed 35% of the screen. A clicked link stays
 // highlighted until its scroll finishes, so a short last section is not overtaken by the footer.
@@ -83,6 +85,9 @@ export function Header() {
               {label}
             </a>
           ))}
+          <a href={SIGNATURE_PATH} className="ml-2 rounded-md border border-border px-3.5 py-1.5 text-sm text-foreground transition-colors hover:border-foreground">
+            {SIGNATURE_TIER_NAME}
+          </a>
         </nav>
 
         <button
@@ -112,6 +117,9 @@ export function Header() {
               {label}
             </a>
           ))}
+          <a href={SIGNATURE_PATH} className="block rounded-lg px-3 py-3 text-base text-foreground">
+            {SIGNATURE_TIER_NAME} · By invitation
+          </a>
         </nav>
       )}
     </header>
