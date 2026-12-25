@@ -2,8 +2,7 @@ import { ChefHat, IndianRupee, Sparkles, Store } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 import { Waitlist } from "@/components/site/waitlist"
-
-const CONTACT_EMAIL = "hello@zaiika.com"
+import { CONTACT_EMAIL } from "@/lib/legal"
 
 type Pillar = { icon: LucideIcon; title: string; text: string }
 
@@ -85,9 +84,17 @@ export function Footer() {
         <p>
           <span className="font-medium text-foreground">Zaiika</span> · Built with care in India
         </p>
-        <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-foreground">
-          {CONTACT_EMAIL}
-        </a>
+        <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-5">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-11 items-center hover:text-foreground">
+            {CONTACT_EMAIL}
+          </a>
+          <a href="/privacy/" className="inline-flex min-h-11 items-center hover:text-foreground">
+            Privacy
+          </a>
+          <a href="/contact/" className="inline-flex min-h-11 items-center hover:text-foreground">
+            Contact
+          </a>
+        </nav>
         <p>© {new Date().getFullYear()} Zaiika</p>
       </div>
     </footer>
